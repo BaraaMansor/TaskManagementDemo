@@ -1,27 +1,102 @@
-# AngularTaskManagement
+# Task Management App
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+A full-featured Task Management Application built with **Angular 18**, supporting both **Arabic** and **English**.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Project Description
 
-## Code scaffolding
+This app lets users create, view, edit, delete, search, and filter tasks. Each task carries a title, description, status, priority, due date, and creation timestamp. The Add and Edit pages share a single reusable form component. All data is persisted in the browser's `localStorage` — no backend required.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+---
 
-## Build
+## Features Implemented
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- **Task List** — view all tasks in a sortable, filterable list
+- **Add Task** — create a new task via a validated reactive form
+- **Edit Task** — edit an existing task using the same reusable form component
+- **Task Detail** — view full details of a single task
+- **Delete Task** — remove a task from the list
+- **Search** — filter tasks by title in real time
+- **Filter** — filter tasks by status (To Do / In Progress / Done) and priority (Low / Medium / High)
+- **Bilingual Support** — toggle between English and Arabic using `@angular/localize`
+- **LocalStorage Persistence** — tasks survive page refreshes with no backend
+- **Form Validation** — required fields, length limits, and date constraints enforced
 
-## Running unit tests
+---
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Task Fields
 
-## Running end-to-end tests
+| Field       | Type   | Options                  |
+| ----------- | ------ | ------------------------ |
+| Title       | Text   | —                        |
+| Description | Text   | —                        |
+| Status      | Select | To Do, In Progress, Done |
+| Priority    | Select | Low, Medium, High        |
+| Due Date    | Date   | —                        |
+| Created At  | Auto   | set on creation          |
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+---
 
-## Further help
+## Routes
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Path              | Description        |
+| ----------------- | ------------------ |
+| `/tasks`          | Task list          |
+| `/tasks/new`      | Add new task       |
+| `/tasks/edit/:id` | Edit existing task |
+| `/tasks/:id`      | Task detail view   |
+
+---
+
+## Tech Stack
+
+- Angular 18
+- TypeScript
+- Angular Router
+- Angular Reactive Forms
+- `@angular/localize` (i18n — Arabic & English)
+- HTML & CSS
+- localStorage
+
+---
+
+## Prerequisites
+
+- **Node.js** 20.x
+- **Angular CLI** 18.x
+
+```bash
+npm install -g @angular/cli@18
+```
+
+---
+
+## Setup Steps
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/BaraaMansor/TaskManagementDemo.git
+cd TaskManagementDemo
+
+# 2. Install dependencies
+npm install
+```
+
+---
+
+## How to Run the Project
+
+### Development server
+
+```bash
+ng serve
+```
+
+Navigate to `http://localhost:4200/`.
+
+### Build for production
+
+```bash
+ng build
+```
