@@ -1,0 +1,21 @@
+.app-header {
+  background-color: var(--bg-elevated);
+  margin: 1rem auto;
+  padding: 0.5rem 2rem;
+  border-radius: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .lang-toggle {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    transition: all ease-in-out ;
+
+    &:hover {
+      transform: scale(110%);
+    }
+  }
+}
