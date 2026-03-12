@@ -1,1 +1,24 @@
-<p>task-list works!</p>
+<div class="task-list">
+  <input
+    class="search"
+    type="text"
+    [placeholder]="'task.list.search' | translate"
+    (input)="searchTerm.set($any($event.target).value)"
+  />
+
+  @if (filteredTasks().length === 0) {
+    <p class="no-tasks">{{ "task.list.empty" | translate }}</p>
+  } @else {
+    <div class="task-container">
+      @for (task of filteredTasks(); track task.id) {
+        <div class="task-item" [routerLink]="['/task', task.id]">
+          <p>{{ task.id }}</p>
+          <h3>{{ task.title }}</h3>
+          <p>{{ task.dueDate }}</p>
+          <p>{{ "priority." + task.priority | translate }}</p>
+          <span class="status">{{ "status." + task.status | translate }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

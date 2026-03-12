@@ -12,10 +12,12 @@
     color: var(--text-primary);
     border: 2px solid var(--border);
     border-radius: 20px;
-    transition: all ease-in-out ;
+    transition: all ease-in-out 400ms;
 
     &:hover {
       transform: scale(110%);
+      color: var(--accent);
+      border-color: var(--accent);
     }
   }
 }
