@@ -1,0 +1,66 @@
+.back-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  transition: all ease-in-out 300ms;
+  padding: 0.75rem 3rem;
+  margin: 1rem 1rem 2rem 0;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: scale(105%);
+  }
+}
+
+.task-container {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  width: 80%;
+  margin: auto;
+  background-color: var(--bg-elevated);
+
+  .task-title {
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 2rem;
+
+    p {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+
+      strong {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-primary);
+      }
+    }
+  }
+}
+
+.edit-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  transition: all ease-in-out 300ms;
+  padding: 0.75rem 3rem;
+  margin: 1rem 0 2rem 0;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: scale(105%);
+  }
+}

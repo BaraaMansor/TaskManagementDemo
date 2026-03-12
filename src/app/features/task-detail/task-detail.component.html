@@ -1,1 +1,42 @@
-<p>task-detail works!</p>
+<div class="task">
+  <button class="back-btn" routerLink="/">
+    {{ "action.back" | translate }}
+  </button>
+  @if (task) {
+    <button class="edit-btn" [routerLink]="['/task', task.id, 'edit']">
+      {{ "action.editTask" | translate }}
+    </button>
+  }
+
+  @if (task) {
+    <div class="task-container">
+      <h2 class="task-title">{{ task.title }}</h2>
+      <div class="details">
+        <p>
+          <strong>{{ "field.id" | translate }}</strong> {{ task.id }}
+        </p>
+        <p>
+          <strong>{{ "field.description" | translate }}</strong>
+          {{ task.description }}
+        </p>
+        <p>
+          <strong>{{ "field.dueDate" | translate }}</strong> {{ task.dueDate }}
+        </p>
+        <p>
+          <strong>{{ "field.priority" | translate }}</strong>
+          {{ "priority." + task.priority | translate }}
+        </p>
+        <p>
+          <strong>{{ "field.status" | translate }}</strong>
+          {{ "status." + task.status | translate }}
+        </p>
+        <p>
+          <strong>{{ "field.createdAt" | translate }}</strong>
+          {{ task.createdAt }}
+        </p>
+      </div>
+    </div>
+  } @else {
+    <p>{{ "task.detail.notFound" | translate }}</p>
+  }
+</div>

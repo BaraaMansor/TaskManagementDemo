@@ -2,7 +2,6 @@ import { Component, inject, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { TaskService } from '../../services/task.service';
-import { Task } from '../../models/task.model';
 
 @Component({
   selector: 'app-task-list',

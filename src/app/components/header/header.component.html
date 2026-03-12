@@ -3,6 +3,9 @@
     <a routerLink="/" class="app-title">Al-Baraa's Task Management App</a>
   </h3>
   <nav>
+    <button class="new-btn" routerLink="/task/new">
+      {{ "action.addTask" | translate }}
+    </button>
     <button class="lang-toggle" (click)="lang.toggle()" i18n="@@lang.toggle">
       العربية
     </button>

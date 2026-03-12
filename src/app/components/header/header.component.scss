@@ -7,6 +7,19 @@
   justify-content: space-between;
   align-items: center;
 
+  .new-btn {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 20px;
+    transition: all ease-in-out 300ms;
+    margin: 0 1rem;
+
+    &:hover {
+      opacity: 0.85;
+      transform: scale(105%);
+    }
+  }
+
   .lang-toggle {
     background-color: transparent;
     color: var(--text-primary);
