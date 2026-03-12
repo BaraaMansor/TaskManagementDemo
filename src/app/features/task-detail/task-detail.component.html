@@ -1,42 +1,51 @@
-<div class="task">
-  <button class="back-btn" routerLink="/">
-    {{ "action.back" | translate }}
-  </button>
-  @if (task) {
-    <button class="edit-btn" [routerLink]="['/task', task.id, 'edit']">
-      {{ "action.editTask" | translate }}
+<div class="page">
+  <div class="actions">
+    <button class="back-btn" routerLink="/">
+      &#8592; {{ "action.back" | translate }}
     </button>
-  }
+    @if (task) {
+      <button class="edit-btn" [routerLink]="['/task', task.id, 'edit']">
+        {{ "action.editTask" | translate }}
+      </button>
+    }
+  </div>
 
   @if (task) {
-    <div class="task-container">
-      <h2 class="task-title">{{ task.title }}</h2>
-      <div class="details">
-        <p>
-          <strong>{{ "field.id" | translate }}</strong> {{ task.id }}
-        </p>
-        <p>
-          <strong>{{ "field.description" | translate }}</strong>
-          {{ task.description }}
-        </p>
-        <p>
-          <strong>{{ "field.dueDate" | translate }}</strong> {{ task.dueDate }}
-        </p>
-        <p>
-          <strong>{{ "field.priority" | translate }}</strong>
-          {{ "priority." + task.priority | translate }}
-        </p>
-        <p>
-          <strong>{{ "field.status" | translate }}</strong>
+    <div class="task-card">
+      <div class="card-hero">
+        <div class="avatar">{{ task.title[0] }}</div>
+        <h2 class="task-title">{{ task.title }}</h2>
+        <span class="status-badge status-{{ task.status }}">
           {{ "status." + task.status | translate }}
-        </p>
-        <p>
-          <strong>{{ "field.createdAt" | translate }}</strong>
-          {{ task.createdAt }}
-        </p>
+        </span>
+        <span class="priority-badge priority-{{ task.priority }}">
+          {{ "priority." + task.priority | translate }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <div class="description">
+          <span class="label">{{ "field.description" | translate }}</span>
+          <p class="value">{{ task.description }}</p>
+        </div>
+
+        <div class="task-data">
+          <div class="data-item">
+            <span class="label">{{ "field.id" | translate }}</span>
+            <span class="value">#{{ task.id }}</span>
+          </div>
+          <div class="data-item">
+            <span class="label">{{ "field.dueDate" | translate }}</span>
+            <span class="value">{{ task.dueDate || "—" }}</span>
+          </div>
+          <div class="data-item">
+            <span class="label">{{ "field.createdAt" | translate }}</span>
+            <span class="value">{{ task.createdAt || "—" }}</span>
+          </div>
+        </div>
       </div>
     </div>
   } @else {
-    <p>{{ "task.detail.notFound" | translate }}</p>
+    <p class="not-found">{{ "task.detail.notFound" | translate }}</p>
   }
 </div>
