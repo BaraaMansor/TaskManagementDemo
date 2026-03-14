@@ -36,4 +36,13 @@ export class TaskService {
   getById(id: number): Task | undefined {
     return this.tasks().find((t) => t.id === id);
   }
+
+  add(task: Omit<Task, 'id' | 'createdAt'>): void {
+    const newTask: Task = {
+      ...task,
+      id: this.tasks().length + 1,
+      createdAt: new Date().toISOString().split('T')[0],
+    };
+    this.tasks.update((list) => [...list, newTask]);
+  }
 }
