@@ -11,14 +11,10 @@
     <div class="field">
       <label>{{ "field.title" | translate }}</label>
       <input type="text" formControlName="title" />
-      @if (
-        form.controls.title.touched && form.controls.title.hasError("required")
-      ) {
+      @if (titleControl.touched && titleControl.hasError("required")) {
         <span class="error">{{ "validation.required" | translate }}</span>
       }
-      @if (
-        form.controls.title.touched && form.controls.title.hasError("maxlength")
-      ) {
+      @if (titleControl.touched && titleControl.hasError("maxlength")) {
         <span class="error">{{ "validation.maxlength" | translate }}</span>
       }
     </div>
@@ -27,8 +23,7 @@
       <label>{{ "field.description" | translate }}</label>
       <textarea rows="4" formControlName="description"></textarea>
       @if (
-        form.controls.description.touched &&
-        form.controls.description.hasError("maxlength")
+        descriptionControl.touched && descriptionControl.hasError("maxlength")
       ) {
         <span class="error">{{ "validation.maxlength" | translate }}</span>
       }

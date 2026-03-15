@@ -45,4 +45,12 @@ export class TaskService {
     };
     this.tasks.update((list) => [...list, newTask]);
   }
+
+  update(id: number, task: Omit<Task, 'id' | 'createdAt'>): void {
+    this.tasks.update((list) =>
+      list.map((currentTask) =>
+        currentTask.id === id ? { ...currentTask, ...task } : currentTask,
+      ),
+    );
+  }
 }

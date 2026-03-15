@@ -1,13 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import {
-  ReactiveFormsModule,
-  FormGroup,
-  FormControl,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../../services/task.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { TaskPriority, TaskStatus } from '../../models/task.model';
 
 @Component({
   selector: 'app-task-new',
@@ -17,30 +13,36 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
   styleUrl: './task-new.component.scss',
 })
 export class TaskNewComponent {
+  private formBuilder = inject(FormBuilder);
   private taskService = inject(TaskService);
   private router = inject(Router);
 
-  form = new FormGroup({
-    title: new FormControl('', [
-      Validators.required,
-      Validators.maxLength(100),
-    ]),
-    description: new FormControl('', [Validators.maxLength(500)]),
-    status: new FormControl('todo'),
-    priority: new FormControl('medium'),
-    dueDate: new FormControl(''),
+  form = this.formBuilder.group({
+    title: ['', [Validators.required, Validators.maxLength(100)]],
+    description: ['', [Validators.maxLength(500)]],
+    status: ['todo'],
+    priority: ['medium'],
+    dueDate: [''],
   });
+
+  get titleControl() {
+    return this.form.controls.title;
+  }
+
+  get descriptionControl() {
+    return this.form.controls.description;
+  }
 
   submit(): void {
     if (this.form.invalid) return;
 
-    const v = this.form.value;
+    const formValue = this.form.getRawValue();
     this.taskService.add({
-      title: v.title!.trim(),
-      description: v.description?.trim() ?? '',
-      status: v.status as any,
-      priority: v.priority as any,
-      dueDate: v.dueDate ?? '',
+      title: (formValue.title ?? '').trim(),
+      description: (formValue.description ?? '').trim(),
+      status: formValue.status as TaskStatus,
+      priority: formValue.priority as TaskPriority,
+      dueDate: formValue.dueDate ?? '',
     });
     this.router.navigate(['/']);
   }

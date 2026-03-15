@@ -1,1 +1,76 @@
-<p>task-edit works!</p>
+<div class="page">
+  <div class="actions">
+    <button class="back-btn" routerLink="/">
+      &#8592; {{ "action.back" | translate }}
+    </button>
+  </div>
+
+  @if (task) {
+    <form class="form-card" [formGroup]="form" (ngSubmit)="submit()">
+      <h2 class="form-title">{{ "task.edit.heading" | translate }}</h2>
+
+      <div class="field">
+        <label>{{ "field.title" | translate }}</label>
+        <input type="text" formControlName="title" />
+        @if (titleControl.touched && titleControl.hasError("required")) {
+          <span class="error">{{ "validation.required" | translate }}</span>
+        }
+        @if (titleControl.touched && titleControl.hasError("maxlength")) {
+          <span class="error">{{ "validation.maxlength" | translate }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>{{ "field.description" | translate }}</label>
+        <textarea rows="4" formControlName="description"></textarea>
+        @if (
+          descriptionControl.touched && descriptionControl.hasError("maxlength")
+        ) {
+          <span class="error">{{ "validation.maxlength" | translate }}</span>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>{{ "field.status" | translate }}</label>
+          <select formControlName="status">
+            <option value="todo">{{ "status.todo" | translate }}</option>
+            <option value="in-progress">
+              {{ "status.inProgress" | translate }}
+            </option>
+            <option value="done">{{ "status.done" | translate }}</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>{{ "field.priority" | translate }}</label>
+          <select formControlName="priority">
+            <option value="low">{{ "priority.low" | translate }}</option>
+            <option value="medium">{{ "priority.medium" | translate }}</option>
+            <option value="high">{{ "priority.high" | translate }}</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>{{ "field.dueDate" | translate }}</label>
+          <input type="date" formControlName="dueDate" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          [routerLink]="['/task', taskId]"
+        >
+          {{ "action.cancel" | translate }}
+        </button>
+        <button type="submit" class="save-btn" [disabled]="form.invalid">
+          {{ "action.save" | translate }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    <p class="not-found">{{ "task.detail.notFound" | translate }}</p>
+  }
+</div>
