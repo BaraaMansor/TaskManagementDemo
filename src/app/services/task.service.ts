@@ -70,15 +70,13 @@ export class TaskService {
   }
 
   update(id: number, task: Omit<Task, 'id' | 'createdAt'>): void {
-    this.tasks.update((list) =>
-      {
-        const updatedTasks = list.map((currentTask) =>
+    this.tasks.update((list) => {
+      const updatedTasks = list.map((currentTask) =>
         currentTask.id === id ? { ...currentTask, ...task } : currentTask,
       );
-        this.saveTasks(updatedTasks);
-        return updatedTasks;
-      },
-    );
+      this.saveTasks(updatedTasks);
+      return updatedTasks;
+    });
   }
 
   delete(id: number): void {

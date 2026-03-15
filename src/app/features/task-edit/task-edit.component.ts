@@ -4,11 +4,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskPriority, TaskStatus } from '../../models/task.model';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { TaskService } from '../../services/task.service';
+import { TaskFormComponent } from '../../components/task-form/task-form.component';
 
 @Component({
   selector: 'app-task-edit',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, ReactiveFormsModule],
+  imports: [RouterLink, TranslatePipe, ReactiveFormsModule, TaskFormComponent],
   templateUrl: './task-edit.component.html',
   styleUrl: './task-edit.component.scss',
 })
@@ -39,14 +40,6 @@ export class TaskEditComponent {
         dueDate: this.task.dueDate,
       });
     }
-  }
-
-  get titleControl() {
-    return this.form.controls.title;
-  }
-
-  get descriptionControl() {
-    return this.form.controls.description;
   }
 
   submit(): void {

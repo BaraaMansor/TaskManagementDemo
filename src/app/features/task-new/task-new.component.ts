@@ -4,11 +4,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../../services/task.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { TaskPriority, TaskStatus } from '../../models/task.model';
+import { TaskFormComponent } from '../../components/task-form/task-form.component';
 
 @Component({
   selector: 'app-task-new',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, ReactiveFormsModule],
+  imports: [RouterLink, TranslatePipe, ReactiveFormsModule, TaskFormComponent],
   templateUrl: './task-new.component.html',
   styleUrl: './task-new.component.scss',
 })
@@ -24,14 +25,6 @@ export class TaskNewComponent {
     priority: ['medium'],
     dueDate: [''],
   });
-
-  get titleControl() {
-    return this.form.controls.title;
-  }
-
-  get descriptionControl() {
-    return this.form.controls.description;
-  }
 
   submit(): void {
     if (this.form.invalid) return;
