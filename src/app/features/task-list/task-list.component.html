@@ -41,6 +41,13 @@
           <p>{{ task.dueDate }}</p>
           <p>{{ "priority." + task.priority | translate }}</p>
           <span class="status">{{ "status." + task.status | translate }}</span>
+          <button
+            class="check-btn"
+            (click)="markTaskDone(task.id, $event)"
+            [disabled]="task.status === 'done'"
+          >
+            ✓
+          </button>
         </div>
       }
     </div>

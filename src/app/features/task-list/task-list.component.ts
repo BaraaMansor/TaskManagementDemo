@@ -33,4 +33,9 @@ export class TaskListComponent {
       return matchesTitle && matchesStatus && matchesPriority;
     }),
   );
+
+  markTaskDone(taskId: number, event: MouseEvent): void {
+    event.stopPropagation();
+    this.taskService.markDone(taskId);
+  }
 }

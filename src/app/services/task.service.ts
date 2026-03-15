@@ -79,6 +79,16 @@ export class TaskService {
     });
   }
 
+  markDone(id: number): void {
+    this.tasks.update((list) => {
+      const updatedTasks = list.map((task) =>
+        task.id === id ? { ...task, status: 'done' as const } : task,
+      );
+      this.saveTasks(updatedTasks);
+      return updatedTasks;
+    });
+  }
+
   delete(id: number): void {
     this.tasks.update((list) => {
       const updatedTasks = list.filter((task) => task.id !== id);
