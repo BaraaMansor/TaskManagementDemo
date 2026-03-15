@@ -64,6 +64,11 @@
       outline: none;
       border-color: var(--accent);
     }
+
+    option {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
   }
 
   input[type="date"]::-webkit-calendar-picker-indicator {

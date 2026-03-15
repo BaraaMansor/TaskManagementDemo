@@ -16,10 +16,21 @@ export class TaskListComponent {
   tasks = this.taskService.tasks;
 
   searchTerm = signal('');
+  statusFilter = signal('all');
+  priorityFilter = signal('all');
 
   filteredTasks = computed(() =>
-    this.tasks().filter((task) =>
-      task.title.toLowerCase().includes(this.searchTerm().toLowerCase()),
-    ),
+    this.tasks().filter((task) => {
+      const matchesTitle = task.title
+        .toLowerCase()
+        .includes(this.searchTerm().toLowerCase());
+      const matchesStatus =
+        this.statusFilter() === 'all' || task.status === this.statusFilter();
+      const matchesPriority =
+        this.priorityFilter() === 'all' ||
+        task.priority === this.priorityFilter();
+
+      return matchesTitle && matchesStatus && matchesPriority;
+    }),
   );
 }

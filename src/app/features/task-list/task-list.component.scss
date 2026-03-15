@@ -23,6 +23,40 @@
   }
 }
 
+.filters {
+  width: 80%;
+  margin: 0 auto 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem 1rem;
+
+  .filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+
+    select {
+      background-color: transparent;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      padding: 0.4rem 0.6rem;
+
+      option {
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+    }
+  }
+}
+
 .task-container {
   display: flex;
   flex-direction: column;

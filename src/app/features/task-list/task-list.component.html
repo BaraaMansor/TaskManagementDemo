@@ -6,6 +6,30 @@
     (input)="searchTerm.set($any($event.target).value)"
   />
 
+  <div class="filters">
+    <label class="filter-item">
+      <span>{{ "task.list.filter.status" | translate }}</span>
+      <select (change)="statusFilter.set($any($event.target).value)">
+        <option value="all">{{ "task.list.filter.all" | translate }}</option>
+        <option value="todo">{{ "status.todo" | translate }}</option>
+        <option value="in-progress">
+          {{ "status.inProgress" | translate }}
+        </option>
+        <option value="done">{{ "status.done" | translate }}</option>
+      </select>
+    </label>
+
+    <label class="filter-item">
+      <span>{{ "task.list.filter.priority" | translate }}</span>
+      <select (change)="priorityFilter.set($any($event.target).value)">
+        <option value="all">{{ "task.list.filter.all" | translate }}</option>
+        <option value="low">{{ "priority.low" | translate }}</option>
+        <option value="medium">{{ "priority.medium" | translate }}</option>
+        <option value="high">{{ "priority.high" | translate }}</option>
+      </select>
+    </label>
+  </div>
+
   @if (filteredTasks().length === 0) {
     <p class="no-tasks">{{ "task.list.empty" | translate }}</p>
   } @else {
