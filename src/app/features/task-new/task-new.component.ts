@@ -44,6 +44,6 @@ export class TaskNewComponent {
       priority: formValue.priority as TaskPriority,
       dueDate: formValue.dueDate ?? '',
     });
-    this.router.navigate(['/']);
+    this.router.navigate(['/tasks']);
   }
 }

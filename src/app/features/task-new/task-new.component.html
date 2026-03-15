@@ -1,6 +1,6 @@
 <div class="page">
   <div class="actions">
-    <button class="back-btn" routerLink="/">
+    <button class="back-btn" routerLink="/tasks">
       &#8592; {{ "action.back" | translate }}
     </button>
   </div>
@@ -57,7 +57,7 @@
     </div>
 
     <div class="form-actions">
-      <button type="button" class="cancel-btn" routerLink="/">
+      <button type="button" class="cancel-btn" routerLink="/tasks">
         {{ "action.cancel" | translate }}
       </button>
       <button type="submit" class="save-btn" [disabled]="form.invalid">

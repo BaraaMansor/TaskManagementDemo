@@ -1,10 +1,10 @@
 <div class="page">
   <div class="actions">
-    <button class="back-btn" routerLink="/">
+    <button class="back-btn" routerLink="/tasks">
       &larr; {{ "action.back" | translate }}
     </button>
     @if (task) {
-      <button class="edit-btn" [routerLink]="['/task', task.id, 'edit']">
+      <button class="edit-btn" [routerLink]="['/tasks/edit', task.id]">
         {{ "action.editTask" | translate }}
       </button>
     }

@@ -11,7 +11,7 @@
   } @else {
     <div class="task-container">
       @for (task of filteredTasks(); track task.id) {
-        <div class="task-item" [routerLink]="['/task', task.id]">
+        <div class="task-item" [routerLink]="['/tasks', task.id]">
           <p>{{ task.id }}</p>
           <h3>{{ task.title }}</h3>
           <p>{{ task.dueDate }}</p>

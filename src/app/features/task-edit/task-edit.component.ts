@@ -60,6 +60,6 @@ export class TaskEditComponent {
       priority: formValue.priority as TaskPriority,
       dueDate: formValue.dueDate ?? '',
     });
-    this.router.navigate(['/task', this.taskId]);
+    this.router.navigate(['/tasks', this.taskId]);
   }
 }

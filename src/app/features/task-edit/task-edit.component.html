@@ -1,6 +1,6 @@
 <div class="page">
   <div class="actions">
-    <button class="back-btn" routerLink="/">
+    <button class="back-btn" routerLink="/tasks">
       &#8592; {{ "action.back" | translate }}
     </button>
   </div>
@@ -61,7 +61,7 @@
         <button
           type="button"
           class="cancel-btn"
-          [routerLink]="['/task', taskId]"
+          [routerLink]="['/tasks', taskId]"
         >
           {{ "action.cancel" | translate }}
         </button>
