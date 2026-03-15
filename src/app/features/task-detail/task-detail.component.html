@@ -7,6 +7,9 @@
       <button class="edit-btn" [routerLink]="['/tasks/edit', task.id]">
         {{ "action.editTask" | translate }}
       </button>
+      <button class="delete-btn" (click)="deleteTask()">
+        {{ "action.deleteTask" | translate }}
+      </button>
     }
   </div>
 

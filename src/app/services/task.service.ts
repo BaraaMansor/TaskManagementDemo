@@ -53,4 +53,8 @@ export class TaskService {
       ),
     );
   }
+
+  delete(id: number): void {
+    this.tasks.update((list) => list.filter((task) => task.id !== id));
+  }
 }

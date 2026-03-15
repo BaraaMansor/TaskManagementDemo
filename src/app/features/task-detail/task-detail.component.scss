@@ -26,6 +26,19 @@
       opacity: 0.85;
     }
   }
+
+  .delete-btn {
+    background: transparent;
+    color: var(--alert);
+    border: 2px solid var(--alert);
+    border-radius: 20px;
+    transition: all 250ms ease;
+
+    &:hover {
+      background: var(--alert);
+      color: #fff;
+    }
+  }
 }
 
 .task-card {
